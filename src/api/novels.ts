@@ -149,3 +149,17 @@ export async function getChapters(
     `/novel/chapters?${query.toString()}`,
   ) as unknown as Promise<{ chapters: PaginatedList<ChapterRecord> }>
 }
+/**
+ * 获取单个章节详情
+ * @param id - 章节 ID
+ * @returns 章节记录
+ */
+export async function getChapter(id: string): Promise<ChapterRecord> {
+  return novelsRequest.get(
+    `/novel/chapter/detail?chapter_id=${encodeURIComponent(id)}`,
+  ) as unknown as Promise<ChapterRecord>
+}
+
+
+
+

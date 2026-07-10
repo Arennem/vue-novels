@@ -50,6 +50,12 @@ const routes: RouteRecordRaw[] = [
         component: () => import('@/views/novels/NovelDetailPage.vue'),
         meta: { title: '小说详情', hidden: true },
       },
+      {
+        path: 'chapter-detail',
+        name: 'ChapterDetail',
+        component: () => import('@/views/novels/ChapterDetailPage.vue'),
+        meta: { title: '章节详情', hidden: true },
+      },
     ],
   },
   /* ==================== 404 ==================== */
@@ -69,7 +75,7 @@ const router = createRouter({
 router.beforeEach((to, _from, next) => {
   const token = localStorage.getItem('token')
   // 小说相关页面不要求登录
-  const novelsPaths = ['/novels', '/analyze', '/result', '/novel-detail']
+  const novelsPaths = ['/novels', '/analyze', '/result', '/novel-detail', '/chapter-detail']
   const isNovelsRoute = novelsPaths.some((p) => to.path.startsWith(p))
 
   if (isNovelsRoute) {

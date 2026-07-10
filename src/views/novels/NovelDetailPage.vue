@@ -30,8 +30,7 @@
         </template>
         <div v-if="chapters.length === 0" class="empty-section">暂无章节数据</div>
         <div v-else class="chapter-list">
-          <div v-for="(ch, i) in chapters" :key="ch.id" class="chapter-item">
-            <span class="chapter-index">{{ i + 1 }}</span>
+          <div v-for="(ch, i) in chapters" :key="ch.id" class="chapter-item" @click="goToChapter(ch)"><span class="chapter-index">{{ i + 1 }}</span>
             <span class="chapter-title">{{ ch.title }}</span>
             <span class="chapter-length">{{ ch.content?.length ?? 0 }} 字</span>
           </div>
@@ -180,6 +179,14 @@ async function loadData() {
  */
 function goToResult(taskId: string) {
   router.push(`/result?task_id=${taskId}`)
+}
+
+/**
+ * 跳转到章节详情页
+ * @param ch - 章节记录
+ */
+function goToChapter(ch: ChapterRecord) {
+  router.push(`/chapter-detail?novel_id=${novelId.value}&chapter_id=${ch.id}`)
 }
 
 /**
@@ -402,3 +409,10 @@ onMounted(loadData)
   color: #909399;
 }
 </style>
+
+
+
+
+
+
+

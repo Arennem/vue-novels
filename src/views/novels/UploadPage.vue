@@ -161,7 +161,7 @@
 import { ref, computed, watch } from 'vue'
 import { useRouter } from 'vue-router'
 import { ElMessage } from 'element-plus'
-import { UploadFilled, MagicStick, Headset } from '@element-plus/icons-vue'
+import { UploadFilled, MagicStick, Headset, Upload } from '@element-plus/icons-vue'
 import type { UploadInstance, UploadProps } from 'element-plus'
 import { useNovelsStore } from '@/stores/novels'
 import { uploadNovel, uploadNovelFile, analyzeCharacters, convertNovel } from '@/api/novels'
@@ -257,7 +257,6 @@ async function handleUploadOnly() {
 
     const result = await doUpload()
     store.novelTitle = result.novel_title
-    store.chapters = result.chapters.list
     store.characters = []
 
     uploadOnlySuccess.value = true
